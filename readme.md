@@ -592,76 +592,7 @@ Appends the validated `Buffer` to the growing array.
   - `bump` — an integer (0–255) that was appended internally to push the result off-curve. Essential for on-chain programs to recreate the PDA.
 
 ---
-
-## PART 3 — AI INTERVIEWER: 30-MINUTE GRILLING SESSION
-
-> *These questions escalate in difficulty. A good candidate answers Q1–10 confidently, Q11–18 with some thought, and Q19–25 only if they've gone deep.*
-
----
-
-### 🟢 WARM-UP (Minutes 0–5)
-
-**Q1.** Walk me through what happens — step by step — when `POST /api/contacts` is called with body `{ name: "Alice", address: "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM" }`. Mention every function that runs.
-
-**Q2.** In `types.ts`, you have:
-```typescript
-export type AddressType = "wallet" | "pda";
-```
-What is this called? What's the difference between this and an `enum`? Can you add `"multisig"` to it? Show me.
-
-**Q3.** What is the `Contact` interface? Does it generate any JavaScript code? What happens if you try to create an object like `{ id: 1, name: "x" }` and assign it to a variable typed as `Contact`?
-
-**Q4.** The `store.ts` file declares `const contacts: Contact[] = []` at module level. What does "module level" mean in Node.js? What is the lifetime of this array?
-
-**Q5.** Explain `nextId++` on line 29 of `store.ts`. What's the difference between `nextId++` and `++nextId`?
-
----
-
-### 🟡 INTERMEDIATE (Minutes 5–15)
-
-**Q6.** In `getAllContacts`, you write `let result = [...contacts]`. Why not `let result = contacts`? What is a shallow copy vs a deep copy, and does it matter here?
-
-**Q7.** The `.sort()` comparator is `(a, b) => a.id - b.id`. Explain how JavaScript's sort algorithm uses this comparator. What would happen if you returned `b.id - a.id` instead?
-
-**Q8.** In `store.ts`, `updateContact` mutates the object directly (`contact.name = name`) without splicing or re-assigning the array. Why does this work? What JavaScript concept makes this possible?
-
-**Q9.** Why does `deleteContact` use `findIndex` + `splice` instead of `filter`? What's the trade-off?
-
-**Q10.** In `contacts.ts` line 45:
-```typescript
-const typeFilter = req.query.type as string | undefined;
-```
-What is `as` in TypeScript? Is this safe? What could go wrong? How would you make this safer?
-
-**Q11.** Explain `parseInt(req.params.id, 10)`. Why do we pass `10` as the second argument? What happens without it? Give an example where omitting `10` causes a bug.
-
-**Q12.** In `parsePublicKey`, the catch block is:
-```typescript
-} catch {
-```
-with no variable. Is this valid JavaScript? What version introduced this? What would you write if you needed to log the error?
-
-**Q13.** Explain the ATA seed order: `[owner, tokenProgram, mint]`. Why does order matter? What happens if you swap mint and owner?
-
-**Q14.** In `verify.ts`, why do we check `sigBytes.length !== 64` AFTER decoding from Base58? Why not check the string length directly?
-
-**Q15.** `nacl.sign.detached.verify` vs `nacl.sign.open` — what's the conceptual difference? When would you use each?
-
----
-
-### 🔴 ADVANCED (Minutes 15–25)
-
-**Q16.** `PublicKey.isOnCurve` — which curve are we talking about? Explain what Ed25519 is. Why does being off-curve make an address a PDA? What's the security property that matters here?
-
-**Q17.** `findProgramAddressSync` keeps trying different bump values. In pseudocode, describe its algorithm. What's the `bump` returned value and why do on-chain programs need it?
-
-**Q18.** In `index.ts`:
-```typescript
-app.use(express.json());
-```
-If you moved this line AFTER the route registrations, what would break and why? Explain the Express middleware pipeline execution order.
-
-**Q19.** The in-memory store is a module-level array. If this server runs with 4 worker processes (via Node.js `cluster` module), what bug occurs? How would you fix it without adding a database?
+fix it without adding a database?
 
 **Q20.** Look at `POST /api/contacts`. There's a potential **TOCTOU (Time-of-Check-Time-of-Use) race condition**. Describe it. Does it matter in single-threaded Node.js? Would it matter if you moved to a database?
 
@@ -690,5 +621,3 @@ If you moved this line AFTER the route registrations, what would break and why? 
 **B3.** If a user sends `?type=WALLET` (uppercase), the filter silently returns all contacts. Is this a bug or a feature? How would you fix it with one line?
 
 ---
-
-*Good luck! A strong candidate knows every line of their own code cold.*
